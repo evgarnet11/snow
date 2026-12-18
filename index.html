@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Новый год начинается со сказки</title>
+<meta name="description" content="Новогодние приключения Эффи, Дена и Пуффа. Открывай волшебные карточки и зажигай ёлочку.">
+<link rel="preload" href="Belarus.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="icons-favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons-favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons-app-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Новогодние сказки">
+<meta name="theme-color" content="#121927">
+<link rel="stylesheet" href="album.css">
+</head>
+<body class="landing">
+<div class="fir-background" aria-hidden="true"></div>
+<main>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-scene">
+      <img class="hero-image" src="hero.webp" alt="Эффи, Ден и Пуфф танцуют в волшебном снежном шаре рядом с ёлкой">
+      <div class="tree-lights" aria-hidden="true"></div>
+      <div class="snowflakes" aria-hidden="true"></div>
+    </div>
+    <div class="hero-content">
+      <h1 id="hero-heading">Новый год<br>начинается со сказки</h1>
+      <p>Открывай волшебные карточки, отправляйся в приключения с Эффи, Деном и Пуффом и собери новогодний подарок.</p>
+      <div class="hero-links"><a class="red-button" href="#calendar">Начать приключение</a><button class="red-button" id="open-album" aria-haspopup="dialog">Коллекция</button></div>
+    </div>
+    <div class="hero-progress" aria-live="polite"><span class="small-light" aria-hidden="true"></span><span id="hero-progress">0 из 10 сказок открыто</span></div>
+  </section>
+  <section class="calendar" id="calendar" aria-labelledby="calendar-heading">
+    <div class="calendar-intro reveal">
+      <h2 id="calendar-heading">Под каждой карточкой скрывается<br class="desktop-br"> новая сказка. Потри её пальчиком,<br class="desktop-br"> чтобы узнать, какое приключение<br class="desktop-br"> ждёт тебя сегодня!</h2>
+      <div class="calendar-progress" aria-live="polite">
+        <div class="mini-garland" id="mini-garland" aria-hidden="true"></div>
+        <p id="calendar-progress">Открой первую сказку и зажги огонёк на ёлочке!</p>
+      </div>
+    </div>
+    <div id="cards" class="cards" aria-label="Десять волшебных карточек"></div>
+    <section class="gift reveal" aria-labelledby="gift-heading">
+      <h2 id="gift-heading">Когда ты всё прочитаешь,<br class="gift-break"> откроется забавная книга-раскраска!</h2>
+      <button id="gift-button" class="red-button" disabled aria-describedby="gift-status">Забрать раскраску в Telegram</button>
+      <p id="gift-status" class="gift-status" aria-live="polite">Открой все 10 сказок</p>
+    </section>
+  </section>
+</main>
+<footer>
+  <div class="footer-credit">Проект Евгении Мироновой <span class="social"><a href="https://t.me/good_st_factory" target="_blank" rel="noopener noreferrer">Telegram</a> · <a href="https://www.instagram.com/buro_361/" target="_blank" rel="noopener noreferrer">Instagram</a></span></div>
+  <div class="parent-controls">
+    <button class="reset-trigger" id="reset-calendar" type="button">Сбросить календарь</button>
+  </div>
+</footer>
+<dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+  <form method="dialog">
+    <h2 id="reset-title">Начать всё заново?</h2>
+    <p id="reset-description">Коллекция очистится, все карточки снова будут закрыты, огоньки погаснут, прогресс чтения и доступ к подарку будут сброшены на этом устройстве.</p>
+    <div class="reset-actions">
+      <button class="reset-cancel" value="cancel" autofocus>Отмена</button>
+      <button class="red-button" id="confirm-reset" value="reset">Сбросить прогресс</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="reading-state.js" defer></script>
+<script src="album.js" defer></script>
+<script src="script.js" defer></script>
+<script src="sparkles.js" defer></script>
+<script src="pwa.js" defer></script>
+</body>
+</html>

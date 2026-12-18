@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121927">
+<title>Сказка — Новый год начинается со сказки</title>
+<link rel="preload" href="Belarus.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reader.css">
+<link rel="icon" type="image/png" sizes="32x32" href="icons-favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons-favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons-app-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Новогодние сказки">
+<link rel="stylesheet" href="album.css">
+</head>
+<body class="reader-body">
+<div class="fir-background" aria-hidden="true"></div>
+<header class="reader-toolbar">
+  <a class="reader-back" id="calendar-link" href="index.html#calendar" aria-label="Вернуться в календарь">
+    <svg class="back-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Календарь</span>
+  </a>
+  <div class="toolbar-story-title" id="toolbar-story-title"></div>
+  <div class="reader-page-indicator" id="page-indicator" aria-live="polite"></div>
+  <div class="reader-settings">
+    <button class="reader-icon-button" id="font-button" aria-label="Размер текста" aria-expanded="false" aria-controls="font-menu" type="button">Aa</button>
+    <div class="font-menu" id="font-menu" hidden aria-label="Размер текста">
+      <button type="button" data-size="normal" aria-pressed="true">Обычный</button>
+      <button type="button" data-size="large" aria-pressed="false">Крупный</button>
+      <button type="button" data-size="xlarge" aria-pressed="false">Очень крупный</button>
+    </div>
+  </div>
+  <div class="reader-top-progress" role="progressbar" aria-label="Прогресс чтения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="reader-progress-fill"></span></div>
+</header>
+<main class="reader-main" id="reader-main">
+  <div class="reader-header">
+    <h1 id="story-title"></h1>
+  </div>
+  <article class="reading-sheet" id="reading-sheet">
+    <div class="reader-media">
+      <figure class="reader-illustration">
+        <button class="reader-image-button" type="button" id="scene-image-button" aria-label="Рассмотреть иллюстрацию">
+          <img id="scene-image" width="1448" height="1086" alt="">
+        </button>
+      </figure>
+      <div class="reader-media-actions">
+        <button class="inspect-button" id="inspect-image" type="button">Рассмотреть</button>
+      </div>
+    </div>
+    <div class="reader-text-scroll" id="reader-text-scroll" tabindex="0" aria-label="Текст сказки">
+      <div id="scene-text" class="scene-text"></div>
+    </div>
+    <div id="reader-actions" class="reader-actions"></div>
+  </article>
+  <div id="reader-unavailable" class="reader-unavailable" hidden><h2>Эта сказка ещё не открыта</h2><a class="red-button" href="index.html#calendar">Вернуться в календарь</a></div>
+</main>
+<dialog class="image-viewer" id="image-viewer" aria-labelledby="viewer-title">
+  <header class="viewer-header">
+    <h2 id="viewer-title">Рассмотреть иллюстрацию</h2>
+    <button type="button" class="reader-icon-button viewer-close" id="viewer-close" aria-label="Закрыть просмотр">×</button>
+  </header>
+  <div class="zoom-viewport" id="zoom-viewport" tabindex="0" aria-label="Увеличенная иллюстрация; раздвиньте два пальца для увеличения до 200 процентов, перемещайте одним пальцем">
+    <div class="zoom-space"><img id="viewer-image" alt="" width="1448" height="1086" draggable="false"></div>
+  </div>
+  <div class="viewer-footer">
+    <div class="zoom-control" aria-label="Масштаб изображения">
+      <button type="button" id="zoom-one" aria-pressed="true">1×</button>
+      <button type="button" id="zoom-two" aria-pressed="false">2×</button>
+    </div>
+    <output class="zoom-value" id="zoom-value" aria-label="Текущий масштаб">100%</output>
+    <button type="button" class="viewer-done" id="viewer-done">К сказке</button>
+  </div>
+</dialog>
+<script src="reading-state.js" defer></script>
+<script src="album.js" defer></script>
+<script src="stories.js" defer></script>
+<script src="reader.js" defer></script>
+<script src="sparkles.js" defer></script>
+<script src="pwa.js" defer></script>
+</body>
+</html>
