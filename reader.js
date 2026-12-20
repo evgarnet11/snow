@@ -18,7 +18,7 @@
   const clamp=v=>Math.max(0,Math.min(1,v));
   const isPane=()=>getComputedStyle(scroller).overflowY==='auto';
   function walked(i,fraction){return clamp((words.slice(0,i).reduce((a,b)=>a+b,0)+words[i]*clamp(fraction))/total);}
-  function updateBar(){const p=Math.round(state.progress*100);progressFill.style.width=p+'%';progressBar.setAttribute('aria-valuenow',String(p));}
+  function updateBar(){const p=state.completed?100:Math.min(99,Math.round(state.progress*100));progressFill.style.width=p+'%';progressBar.setAttribute('aria-valuenow',String(p));}
   function persist(){state.page=index;state=AdventReading.save(day,state);updateBar();}
   function maxScroll(){return isPane()?Math.max(0,scroller.scrollHeight-scroller.clientHeight):Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}
   function getScroll(){return isPane()?scroller.scrollTop:window.scrollY;}
@@ -29,11 +29,19 @@
     const box=text.getBoundingClientRect();
     const visible=isPane()?clamp((scroller.scrollTop+scroller.clientHeight)/Math.max(1,scroller.scrollHeight)):(box.height?clamp((window.innerHeight-box.top)/box.height):0);
     state.progress=Math.max(state.progress,walked(index,visible));
-    if(index===len-1&&visible>=.999){const newlyDone=!state.completed;state.completed=true;state.progress=1;if(newlyDone){PuffAlbum.earn(day);showActions();if(!document.hidden)reward();}}
     persist();
   }
   function restart(){state=AdventReading.reset(day);index=0;render(0);}
   function reward(){PuffAlbum.reward(day,restart);}
+  function finish(){
+    if(index!==len-1||state.completed)return;
+    state.completed=true;
+    state.progress=1;
+    persist();
+    PuffAlbum.earn(day);
+    showActions();
+    reward();
+  }
   function button(label,className,onClick,dir){
     const b=document.createElement('button');b.type='button';b.className='red-button '+className;
     if(dir){
@@ -47,8 +55,11 @@
   }
   function previous(){if(index===0)return;snapshot();index--;state.ratio=0;render(0);}
   function showActions(){
-    actions.replaceChildren();const final=index===len-1&&state.completed;actions.classList.toggle('final-actions',final);
-    if(final){
+    actions.replaceChildren();const last=index===len-1;actions.classList.toggle('final-actions',last);
+    if(last&&!state.completed){
+      if(index>0)actions.append(button('Назад','restart-button',previous));
+      actions.append(button('Закончить сказку','',finish));
+    }else if(last){
       actions.append(button('Карточка Пуффа','',reward),button('На главную','restart-button',()=>location.href='index.html'),button('Заново','restart-button',restart));if(PuffAlbum.count()===10)actions.append(button('Раскраска','restart-button',PuffAlbum.gift));
     }else{
       const prev=button('Назад','page-step prev-button',previous,'prev');prev.disabled=index===0;

@@ -24,9 +24,9 @@
    dialog.querySelector('.cross').focus({preventScroll:true});
  }
  function album(from,focus){
-   const collected=names.map((_,i)=>owned(i+1)), count=collected.filter(Boolean).length;
-   screen('<section class="puff-wrap"><h2 id="puff-heading">Моя коллекция</h2><p>Собрано '+count+' из 10</p><div class="puff-grid"></div><p>'+
-   (count===10?'Все приключения Пуффа в сборе!':'Дочитай сказку, чтобы открыть карточку.')+'</p>'+
+   const collected=names.map((_,i)=>owned(i+1)), collectedCount=collected.filter(Boolean).length;
+   screen('<section class="puff-wrap"><h2 id="puff-heading">Моя коллекция</h2><p>Собрано '+collectedCount+' из 10</p><div class="puff-grid"></div><p>'+
+   (collectedCount===10?'Все приключения Пуффа в сборе!':'Дочитай сказку, чтобы открыть карточку.')+'</p>'+
    (from?'<div class="puff-options"><button class="red-button home">На главную</button><button class="red-button peach again">Заново</button></div>':'')+'</section>');
    if(from){$('.home').onclick=()=>location.href='index.html';if(count()===10){const link=$('.home').cloneNode();link.className='red-button';link.textContent='Раскраска в Telegram';link.onclick=gift;$('.home').parentElement.before(link)};$('.again').onclick=()=>{dialog.close();from.restart()}}
    const grid=$('.puff-grid');
@@ -76,7 +76,7 @@
  }
  function reward(day,restart){
    const n=+day;
-   screen('<canvas class="puff-dust" aria-hidden="true"></canvas><section class="puff-wrap"><h2 id="puff-heading">Твоя карточка!</h2><button class="puff-prize" disabled aria-label="Перенести в коллекцию"><img alt="" src="'+back+'"><img alt="'+names[n-1]+'" src="'+front(n)+'"></button><p aria-live="polite">Сюрприз от Пуффа…</p><div class="puff-options"><button class="red-button home">На главную</button><button class="red-button peach again">Заново</button></div></section>');
+   screen('<canvas class="puff-dust" aria-hidden="true"></canvas><section class="puff-wrap"><h2 id="puff-heading">Сказка прочитана!</h2><button class="puff-prize" disabled aria-label="Перенести в коллекцию"><img alt="" src="'+back+'"><img alt="'+names[n-1]+'" src="'+front(n)+'"></button><p aria-live="polite">Сюрприз от Пуффа…</p><div class="puff-options"><button class="red-button home">На главную</button><button class="red-button peach again">Заново</button></div></section>');
    const prize=$('.puff-prize'),img=prize.lastChild;
    $('.home').onclick=()=>location.href='index.html';if(count()===10){const link=$('.home').cloneNode();link.className='red-button';link.textContent='Раскраска в Telegram';link.onclick=gift;$('.home').parentElement.before(link)};
    $('.again').onclick=()=>{dialog.close();restart()};
@@ -88,7 +88,7 @@
      setTimeout(()=>{
        if(!prize.isConnected)return;
        prize.disabled=false;
-       prize.nextElementSibling.textContent='Нажми на карточку, чтобы перенести её в коллекцию';
+       prize.nextElementSibling.textContent='Наклейка в альбоме! Нажми на карточку, чтобы открыть коллекцию.';
      },reduced.matches?0:850);
    });
  }
@@ -128,6 +128,6 @@
  }
  const count=()=>Array.from({length:10},(_,i)=>i+1).filter(owned).length;
  function gift(){if(count()===10)location.assign('https://t.me/good_st_factory/13')}
- window.PuffAlbum={count,gift,clear,earn,preload,reward};
+ window.PuffAlbum={owned,count,gift,clear,earn,preload,reward};
  $('#open-album')?.addEventListener('click',()=>album());
 })();

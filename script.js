@@ -82,7 +82,10 @@
 
   function updateReadingBars(){
     cards.querySelectorAll('.photo').forEach((photo,i)=>{
-      const progress=window.AdventReading?.load(String(i+1)).progress||0;
+      const done=PuffAlbum.owned(i+1);
+      const progress=done?1:Math.min(.99,AdventReading.load(String(i+1)).progress);
+      photo.querySelector('.cover-day').textContent=done?'✓ Прочитано':'День '+(i+1);
+      photo.querySelector('.photo-reveal').setAttribute('aria-label','Сказка дня '+(i+1)+(done?', прочитано':''));
       const bar=photo.querySelector('.reading-progress');bar.setAttribute('aria-valuenow',String(Math.round(progress*100)));
       bar.querySelector('span').style.width=(progress*100)+'%';
       bar.classList.toggle('has-progress',progress>0);
@@ -95,3 +98,4 @@
   update();
   if('IntersectionObserver' in window){document.documentElement.classList.add('js-ready');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));}
 })();
+
